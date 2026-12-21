@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Uploaded user files
+uploads/*
+!uploads/.gitkeep
+
+# Logs and OS artifacts
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
