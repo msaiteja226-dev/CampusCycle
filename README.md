@@ -2,6 +2,11 @@
 
 REST API backend for **CampusCycle**, a verified college community platform for selling, exchanging, and donating second-hand student items with atomic reservations, handover confirmations, streamed image/CSV handling, and role-based moderation.
 
+## Live Deployment
+
+- **Base URL:** https://campuscycle-e1ej.onrender.com
+- **Health Check:** https://campuscycle-e1ej.onrender.com/api/health
+
 ## Tech Stack
 
 - **Runtime & Framework:** Node.js, Express
