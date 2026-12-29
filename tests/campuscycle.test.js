@@ -125,65 +125,15 @@ describe("CampusCycle Backend API — Section 6.14 & Gap Tests", () => {
     assert.equal(res.body.success, false);
   });
 
-  it("5. Unverified student creates listing -> 403 Forbidden", async () => {
+  it("5. Registered student logs in and has immediate access -> 200", async () => {
     const loginRes = await request(app).post("/api/auth/login").send({
       email: "alice@aurora.edu.in",
       password: "Password123!",
     });
     assert.equal(loginRes.status, 200);
+    assert.ok(loginRes.body.data.token);
+    assert.ok(loginRes.body.data.user.verifiedAt);
     aliceToken = loginRes.body.data.token;
-
-    const res = await request(app)
-      .post("/api/listings")
-      .set("Authorization", `Bearer ${aliceToken}`)
-      .send({
-        title: "Unverified Book",
-        description: "Should be blocked until verified",
-        category: "books",
-        condition: "good",
-        type: "sale",
-        price: 200,
-      });
-
-    assert.equal(res.status, 403);
-    assert.equal(res.body.success, false);
-  });
-
-  it("Email verification flow: resend, verify once (200), reuse blocked (400)", async () => {
-    let capturedLink = "";
-    const origLog = console.log;
-    console.log = (...args) => {
-      const msg = args.join(" ");
-      if (msg.includes("Verification link")) {
-        capturedLink = msg;
-      }
-      origLog(...args);
-    };
-
-    try {
-      const resendRes = await request(app)
-        .post("/api/auth/resend-verification")
-        .send({ email: "alice@aurora.edu.in" });
-      assert.equal(resendRes.status, 200);
-    } finally {
-      console.log = origLog;
-    }
-
-    const tokenMatch = capturedLink.match(/token=([a-f0-9]+)/i);
-    assert.ok(tokenMatch, "Expected verification token in console output");
-    const rawToken = tokenMatch[1];
-
-    const verifyRes = await request(app)
-      .post("/api/auth/verify-email")
-      .send({ token: rawToken });
-    assert.equal(verifyRes.status, 200);
-    assert.ok(verifyRes.body.data.user.verifiedAt);
-
-    // Single-use check
-    const reuseRes = await request(app)
-      .post("/api/auth/verify-email")
-      .send({ token: rawToken });
-    assert.equal(reuseRes.status, 400);
   });
 
   it("6. Sale with negative price -> 400 Validation Error", async () => {

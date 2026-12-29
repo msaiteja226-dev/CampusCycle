@@ -74,6 +74,27 @@ Backend_Project/
 
 ---
 
+## React Frontend (`frontend/`)
+
+A Vite + React frontend is included in `frontend/`:
+
+1. **Install frontend dependencies:**
+   ```bash
+   cd frontend
+   npm install
+   ```
+2. **Start the React dev server** (proxies `/api` to `http://localhost:3000`):
+   ```bash
+   npm run dev
+   ```
+3. **Production build:**
+   ```bash
+   npm run build
+   ```
+   For separate frontend hosting (e.g., Render Static Site or Vercel), set `VITE_API_URL=https://campuscycle-e1ej.onrender.com` and add the frontend URL to `CORS_ORIGIN` on the backend.
+
+---
+
 ## API Endpoints
 
 All responses follow `{ "success": boolean, "message": string, "data"?: object }`.

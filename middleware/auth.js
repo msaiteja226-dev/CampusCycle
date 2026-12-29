@@ -41,13 +41,6 @@ async function protect(req, res, next) {
   }
 }
 
-function requireVerified(req, res, next) {
-  if (!req.user || !req.user.verifiedAt) {
-    return next(new ForbiddenError("College email verification required"));
-  }
-  return next();
-}
-
 function authorize(...roles) {
   return (req, res, next) => {
     if (!req.user || !roles.includes(req.user.role)) {
@@ -59,6 +52,5 @@ function authorize(...roles) {
 
 module.exports = {
   protect,
-  requireVerified,
   authorize,
 };

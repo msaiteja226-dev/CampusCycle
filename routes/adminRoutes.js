@@ -6,12 +6,12 @@ const {
   updateUserStatus,
   updateUserRole,
 } = require("../controllers/adminController");
-const { protect, requireVerified, authorize } = require("../middleware/auth");
+const { protect, authorize } = require("../middleware/auth");
 const { validateObjectIdParam } = require("../middleware/validate");
 
 const router = express.Router();
 
-router.use(protect, requireVerified);
+router.use(protect);
 
 router.get("/reports", authorize("admin", "moderator"), getReports);
 router.patch(

@@ -31,16 +31,19 @@ function validateRegister(req, res, next) {
     return next(new BadRequestError("A valid email address is required"));
   }
 
-  const allowedDomain = (process.env.ALLOWED_EMAIL_DOMAIN || "").trim().toLowerCase();
-  if (!allowedDomain) {
+  const allowedDomains = (process.env.ALLOWED_EMAIL_DOMAIN || "")
+    .split(",")
+    .map((d) => d.trim().toLowerCase())
+    .filter(Boolean);
+  if (allowedDomains.length === 0) {
     return next(new Error("ALLOWED_EMAIL_DOMAIN is not configured"));
   }
 
   const normalizedEmail = email.trim().toLowerCase();
   const emailDomain = normalizedEmail.split("@")[1];
-  if (emailDomain !== allowedDomain) {
+  if (!allowedDomains.includes(emailDomain)) {
     return next(
-      new BadRequestError(`Email must belong to the ${allowedDomain} college domain`)
+      new BadRequestError(`Email must belong to: ${allowedDomains.join(", ")}`)
     );
   }
 

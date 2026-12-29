@@ -4,12 +4,12 @@ const {
   updateRequestStatus,
   confirmHandover,
 } = require("../controllers/requestController");
-const { protect, requireVerified } = require("../middleware/auth");
+const { protect } = require("../middleware/auth");
 const { validateObjectIdParam } = require("../middleware/validate");
 
 const router = express.Router();
 
-router.use(protect, requireVerified);
+router.use(protect);
 
 router.get("/", getRequests);
 router.patch("/:id/status", validateObjectIdParam("id"), updateRequestStatus);

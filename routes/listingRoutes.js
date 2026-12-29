@@ -9,13 +9,13 @@ const {
   streamListingImage,
 } = require("../controllers/listingController");
 const { createRequest } = require("../controllers/requestController");
-const { protect, requireVerified, authorize } = require("../middleware/auth");
+const { protect, authorize } = require("../middleware/auth");
 const { validateObjectIdParam } = require("../middleware/validate");
 const { uploadListingImagesMiddleware } = require("../middleware/upload");
 
 const router = express.Router();
 
-router.use(protect, requireVerified);
+router.use(protect);
 
 router.get("/", getListings);
 router.get("/:id", validateObjectIdParam("id"), getListingById);
