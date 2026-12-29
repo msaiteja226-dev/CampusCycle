@@ -4,7 +4,8 @@ REST API backend for **CampusCycle**, a verified college community platform for 
 
 ## Live Deployment
 
-- **Base URL:** https://campuscycle-e1ej.onrender.com
+- **Frontend URL:** https://campuscycle-frontend-iogm.onrender.com
+- **Backend Base URL:** https://campuscycle-e1ej.onrender.com
 - **Health Check:** https://campuscycle-e1ej.onrender.com/api/health
 
 ## Tech Stack
